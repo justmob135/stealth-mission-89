@@ -482,6 +482,14 @@ menu-air-defence = Протиповітряна оборона
         Реалістична: ЗСУ-23-4 із радіолокаційним наведенням (їхній радар бачить вас, як радар ЗРК) і зенітні батареї С-60 охороняють аеродроми та цілі; розрахунки ПЗРК у містах стріляють SA-14 по тому, що бачать
         Політ на малій висоті над захищеними місцями стає небезпечним; бомби та гармата знищують зенітні гармати
 
+menu-unit-rosters = Списки частин
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = ІСТОРИЧНІ
+
 ## Головний екран
 
 menu-title = STEALTH MISSION 89

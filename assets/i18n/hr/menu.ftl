@@ -482,6 +482,14 @@ menu-air-defence = Protuzračna obrana
         Realistično: radarski navođeni topovi ZSU-23-4 (njihov radar vidi vas kao radar SAM-a) i flak baterije S-60 čuvaju zračne luke i ciljeve; MANPADS timovi u gradovima ispaljuju SA-14 na ono što vide
         Let nisko iznad branjenih mjesta postaje opasan; bombe i top uništavaju topove
 
+menu-unit-rosters = Unit rosters
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORICAL
+
 ## Glavni zaslon
 
 menu-title = STEALTH MISSION 89

@@ -1039,6 +1039,9 @@ pub struct CampaignRules {
     /// The AI does not fly the board's missions (it does by default).
     #[serde(default)]
     pub no_ai_missions: bool,
+    /// Historical unit rosters: SAM sites and aircraft of that theater and era.
+    #[serde(default)]
+    pub historical_rosters: bool,
 }
 
 fn blue() -> Side {

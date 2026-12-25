@@ -418,7 +418,8 @@ impl ActiveCampaign {
         rules: Rules,
         me: PlayerId,
     ) -> anyhow::Result<Self> {
-        let mission = stealth_host::glue::base_mission(&state.setup, &data.0)?;
+        let mission =
+            stealth_host::glue::base_mission(&state.setup, &data.0, rules.historical_rosters)?;
         let mut c = Self::blank(server.clone(), mission, rules, Role::Client, me);
         c.copy = Some(state);
         c.server = Some(server);
@@ -578,6 +579,7 @@ pub fn rules_of(s: &crate::settings::Settings) -> Rules {
         classic_ai_flight: !s.realistic_ai_flight,
         airframe_losses: false,
         no_ai_missions: false,
+        historical_rosters: s.historical_rosters,
     }
 }
 

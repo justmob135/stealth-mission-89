@@ -482,6 +482,14 @@ menu-air-defence = Luchtverdediging
         Realistisch: radargeleide ZSU-23-4-kanonnen (hun radar ziet je zoals die van een SAM) en S-60-flakbatterijen bewaken de vliegvelden en de doelen; MANPADS-teams in de steden vuren SA-14's af op wat ze zien
         Laag vliegen boven verdedigde plaatsen wordt gevaarlijk; bommen en kanonnen vernietigen de kanonnen
 
+menu-unit-rosters = Eenheidslijsten
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORISCH
+
 ## Hoofdscherm
 
 menu-title = STEALTH MISSION 89

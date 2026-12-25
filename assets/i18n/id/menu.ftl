@@ -482,6 +482,14 @@ menu-air-defence = Pertahanan udara
         Realistis: kanon ZSU-23-4 dengan radar (radarnya melihat Anda seperti radar SAM) dan baterai flak S-60 menjaga pangkalan udara dan sasaran; regu MANPADS di kota menembakkan SA-14 ke apa yang mereka lihat
         Terbang rendah di atas tempat yang dijaga menjadi berbahaya; bom dan kanon menghancurkan meriam-meriam itu
 
+menu-unit-rosters = Unit rosters
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORICAL
+
 ## Layar utama
 
 menu-title = STEALTH MISSION 89

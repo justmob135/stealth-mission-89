@@ -482,6 +482,14 @@ menu-air-defence = Aerchosaint
         Réadúil: gunnaí ZSU-23-4 treoraithe le radar (feiceann a radar thú mar a dhéanann radar SAM) agus ceallraí flak S-60 ag cosaint aerfort agus spriocanna; foirne MANPADS sna bailte ag lámhach SA-14 ar a bhfeiceann siad
         Éiríonn sé contúirteach eitilt íseal os cionn áiteanna cosanta; scriosann buamaí agus gunna na gunnaí
 
+menu-unit-rosters = Unit rosters
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORICAL
+
 ## An príomhscáileán
 
 menu-title = STEALTH MISSION 89

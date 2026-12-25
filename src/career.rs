@@ -297,6 +297,7 @@ pub fn next_sortie(
     pilot: &Pilot,
     menu: &MenuState,
     aircraft: crate::aircraft::AircraftKind,
+    historical_rosters: bool,
 ) -> Option<(u16, Mission)> {
     let t = pilot.tour.as_ref()?;
     let drones = THEATERS.get(t.theater).is_some_and(|(id, _)| stealth_formats::drone_theater(id));
@@ -321,6 +322,7 @@ pub fn next_sortie(
         settings.moon = menu.moon;
         settings.wind = menu.wind;
         crate::mission::settings_for(&mut settings, aircraft);
+        settings.historical_rosters = historical_rosters;
         settings.pilot = pilot.title();
         settings.sorties = pilot.sorties as u16;
         let Ok(mut m) = stealth_mission::generate(&data.0, &settings, Seed::Srand(s)) else {

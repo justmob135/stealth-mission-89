@@ -30,6 +30,9 @@ pub struct Rules {
     /// The AI does not fly the missions on the board 5 minutes after they are posted.
     #[serde(default)]
     pub no_ai_missions: bool,
+    /// Historical unit rosters (`stealth_mission::historical`).
+    #[serde(default)]
+    pub historical_rosters: bool,
 }
 
 impl From<CampaignRules> for Rules {
@@ -44,6 +47,7 @@ impl From<CampaignRules> for Rules {
             classic_ai_flight: r.classic_ai_flight,
             airframe_losses: r.airframe_losses,
             no_ai_missions: r.no_ai_missions,
+            historical_rosters: r.historical_rosters,
         }
     }
 }
@@ -60,6 +64,7 @@ impl From<Rules> for CampaignRules {
             classic_ai_flight: r.classic_ai_flight,
             airframe_losses: r.airframe_losses,
             no_ai_missions: r.no_ai_missions,
+            historical_rosters: r.historical_rosters,
         }
     }
 }

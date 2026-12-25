@@ -482,6 +482,14 @@ menu-air-defence = 방공
         현실적: 레이더 조준 ZSU-23-4 대공포(그 레이더는 SAM처럼 나를 탐지)와 S-60 대공포 포대가 비행장과 표적을 방어하고, 마을의 MANPADS 팀이 눈에 보이는 것에 SA-14를 발사
         방어 지역 저공 비행이 위험해짐. 폭탄과 기관포로 대공포를 파괴 가능
 
+menu-unit-rosters = Unit rosters
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORICAL
+
 ## 메인 화면
 
 menu-title = STEALTH MISSION 89

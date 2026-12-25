@@ -482,6 +482,14 @@ menu-air-defence = 防空
         真实：雷达引导的 ZSU-23-4 高炮（其雷达像 SAM 的雷达一样能发现您）和 S-60 高射炮连守卫机场和目标；城镇中的 MANPADS 小组会向所见目标发射 SA-14
         在设防地区低空飞行会变得危险；炸弹和机炮可摧毁这些火炮
 
+menu-unit-rosters = Unit rosters
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORICAL
+
 ## 主界面
 
 menu-title = STEALTH MISSION 89

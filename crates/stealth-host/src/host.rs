@@ -128,7 +128,7 @@ pub struct Host {
 impl Host {
     /// A new campaign under `rules` (kept with it).
     pub fn new(setup: CampaignSetup, data: &GameData, rules: Rules) -> anyhow::Result<Self> {
-        let mission = glue::base_mission(&setup, data)?;
+        let mission = glue::base_mission(&setup, data, rules.historical_rosters)?;
         let mut state = CampaignState::new(setup, &mission.world);
         state.uid = crate::roster::new_uid(state.setup.seed);
         state.roster = mission.roster.clone();
@@ -141,11 +141,11 @@ impl Host {
     /// A saved campaign, under the rules it was started with (an older save without them
     /// takes `rules` from now on).
     pub fn resume(mut state: CampaignState, data: &GameData, rules: Rules) -> anyhow::Result<Self> {
-        let mission = glue::base_mission(&state.setup, data)?;
+        let rules = state.rules.map_or(rules, Rules::from);
+        let mission = glue::base_mission(&state.setup, data, rules.historical_rosters)?;
         // A save from before campaigns had a uid: its setup's, kept from now on.
         state.uid = state.roster_uid();
         state.roster = mission.roster.clone();
-        let rules = state.rules.map_or(rules, Rules::from);
         state.rules = Some(rules.into());
         crate::theater::set_classic_terrain(rules.classic_terrain);
         state.terrain = glue::terrain(&state.setup, data, rules.classic_terrain);

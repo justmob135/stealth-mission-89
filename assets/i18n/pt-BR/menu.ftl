@@ -482,6 +482,14 @@ menu-air-defence = Defesa aérea
         Realista: canhões ZSU-23-4 guiados por radar (o radar deles vê você como o de um SAM) e baterias antiaéreas S-60 guardam os aeródromos e os alvos; equipes MANPADS nas cidades disparam SA-14 contra o que veem
         Voar baixo sobre locais defendidos fica perigoso; bombas e canhão destroem as peças antiaéreas
 
+menu-unit-rosters = Listas de unidades
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTÓRICO
+
 ## Tela principal
 
 menu-title = STEALTH MISSION 89

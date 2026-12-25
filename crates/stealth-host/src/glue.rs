@@ -20,7 +20,11 @@ pub fn side_of(blue: bool) -> Side {
 
 /// The campaign's mission: a strike mission of the theater (for its settings, briefing date,
 /// time and weather) with the theater's own world and no aircraft of its own.
-pub fn base_mission(setup: &CampaignSetup, data: &GameData) -> anyhow::Result<Mission> {
+pub fn base_mission(
+    setup: &CampaignSetup,
+    data: &GameData,
+    historical_rosters: bool,
+) -> anyhow::Result<Mission> {
     let settings = MissionSettings {
         theater: setup.theater,
         roe: setup.roe,
@@ -28,12 +32,20 @@ pub fn base_mission(setup: &CampaignSetup, data: &GameData) -> anyhow::Result<Mi
         kind: GenKind::Strike,
         era: setup.era,
         any_aircraft: setup.any_aircraft,
+        historical_rosters,
         ..Default::default()
     };
     let mut m =
         stealth_mission::generate(data, &settings, Seed::Srand((setup.seed & 0xFFFF) as u16))?;
     let td = data.theaters.get(setup.theater).ok_or_else(|| anyhow::anyhow!("no theater"))?;
     m.world = td.world_for(setup.era).clone();
+    if historical_rosters {
+        let period = setup.era.in_theater(&setup.theater_code);
+        if let Some(h) = data.historical.get(setup.theater, period) {
+            h.apply(&mut m.world, &data.tables);
+            m.roster = Some(h.roster.clone());
+        }
+    }
     m.drones = None;
     m.time.deadline_ticks = 0;
     m.time.has_deadline = false;

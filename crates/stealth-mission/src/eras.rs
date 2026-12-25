@@ -44,7 +44,7 @@ struct EraDef {
 }
 
 #[derive(Deserialize)]
-struct SideDef {
+pub(crate) struct SideDef {
     fighter: Vec<String>,
     strike: Vec<String>,
     recon: Vec<String>,
@@ -210,11 +210,56 @@ pub(crate) fn read(
         .collect()
 }
 
-fn find(ids: impl Iterator<Item = impl AsRef<str>>, id: &str, what: &str) -> Result<i16> {
+pub(crate) fn find(
+    ids: impl Iterator<Item = impl AsRef<str>>,
+    id: &str,
+    what: &str,
+) -> Result<i16> {
     let mut ids = ids;
     ids.position(|i| i.as_ref() == id)
         .map(|i| i as i16)
         .ok_or_else(|| anyhow!("unknown {what} `{id}`"))
+}
+
+/// A roster side from `eras.ron` or `historical_rosters.ron`.
+pub(crate) fn parse_side(s: &SideDef, x: &MissionTables) -> Result<SideRoster> {
+    let plane = |id: &str| find(x.planes.iter().map(|p| &p.id), id, "aircraft");
+    let missile = |id: &str| find(x.missiles.iter().map(|m| &m.0), id, "missile");
+    let planes = |v: &[String]| v.iter().map(|a| plane(a)).collect::<Result<Vec<_>>>();
+    for a in &s.air_defence {
+        ensure!(AIR_DEFENCE.iter().any(|d| d.0 == a), "unknown air defence `{a}`");
+    }
+    if let Some((tank, ifv)) = &s.garrison {
+        for (name, is_tank) in [(tank, true), (ifv, false)] {
+            let Some(g) = GARRISON.iter().find(|g| g.0 == name) else {
+                return Err(anyhow!("unknown garrison armour `{name}`"));
+            };
+            ensure!(g.1 == is_tank, "`{name}` is no {}", if is_tank { "tank" } else { "IFV" });
+        }
+    }
+    let r = SideRoster {
+        fighter: planes(&s.fighter)?,
+        strike: planes(&s.strike)?,
+        recon: planes(&s.recon)?,
+        helicopter: planes(&s.helicopter)?,
+        cargo: planes(&s.cargo)?,
+        awacs: planes(&s.awacs)?,
+        radar_missile: missile(&s.radar_missile)?,
+        ir_missile: missile(&s.ir_missile)?,
+        manpads: s.manpads.as_deref().map(missile).transpose()?,
+        air_defence: s.air_defence.clone(),
+        garrison: s.garrison.clone(),
+    };
+    for (what, v) in [
+        ("fighter", &r.fighter),
+        ("strike", &r.strike),
+        ("recon", &r.recon),
+        ("helicopter", &r.helicopter),
+        ("cargo", &r.cargo),
+    ] {
+        ensure!(!v.is_empty(), "no {what} aircraft");
+    }
+    Ok(r)
 }
 
 fn variant(era: Era, d: &EraDef, x: &MissionTables, native: &MissionWorld) -> Result<EraVariant> {
@@ -250,45 +295,12 @@ fn variant(era: Era, d: &EraDef, x: &MissionTables, native: &MissionWorld) -> Re
     if let Some(p) = &d.patrol_fighter {
         plane(p)?;
     }
-    let side = |s: &SideDef| -> Result<SideRoster> {
-        let planes = |v: &[String]| v.iter().map(|a| plane(a)).collect::<Result<Vec<_>>>();
-        for a in &s.air_defence {
-            ensure!(AIR_DEFENCE.iter().any(|d| d.0 == a), "unknown air defence `{a}`");
-        }
-        if let Some((tank, ifv)) = &s.garrison {
-            for (name, is_tank) in [(tank, true), (ifv, false)] {
-                let Some(g) = GARRISON.iter().find(|g| g.0 == name) else {
-                    return Err(anyhow!("unknown garrison armour `{name}`"));
-                };
-                ensure!(g.1 == is_tank, "`{name}` is no {}", if is_tank { "tank" } else { "IFV" });
-            }
-        }
-        let r = SideRoster {
-            fighter: planes(&s.fighter)?,
-            strike: planes(&s.strike)?,
-            recon: planes(&s.recon)?,
-            helicopter: planes(&s.helicopter)?,
-            cargo: planes(&s.cargo)?,
-            awacs: planes(&s.awacs)?,
-            radar_missile: missile(&s.radar_missile)?,
-            ir_missile: missile(&s.ir_missile)?,
-            manpads: s.manpads.as_deref().map(missile).transpose()?,
-            air_defence: s.air_defence.clone(),
-            garrison: s.garrison.clone(),
-        };
-        for (what, v) in [
-            ("fighter", &r.fighter),
-            ("strike", &r.strike),
-            ("recon", &r.recon),
-            ("helicopter", &r.helicopter),
-            ("cargo", &r.cargo),
-        ] {
-            ensure!(!v.is_empty(), "no {what} aircraft");
-        }
-        Ok(r)
+    let roster = Roster {
+        era,
+        red: parse_side(&d.roster.red, x)?,
+        blue: parse_side(&d.roster.blue, x)?,
+        ciws: d.roster.ciws,
     };
-    let roster =
-        Roster { era, red: side(&d.roster.red)?, blue: side(&d.roster.blue)?, ciws: d.roster.ciws };
     Ok(EraVariant {
         era,
         date: d.date,

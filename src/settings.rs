@@ -107,6 +107,8 @@ pub struct Settings {
     /// Rolling hills and highlands on the ground; the classic flat ground with
     /// `--classic-terrain` (`stealth_sim::SimOptions::classic_terrain`).
     pub realistic_terrain: bool,
+    /// Historical unit rosters: SAM sites and aircraft of that theater and era. Off: classic.
+    pub historical_rosters: bool,
     /// `--tacview`: the flight is saved as a Tacview ACMI file when it ends.
     pub tacview: bool,
     /// `--wingmen <n>` (`--wingman`: 1): how many AI wingmen (0-3) come along (single, career
@@ -563,6 +565,7 @@ impl Settings {
             realistic_guidance: !has("--classic-guidance"),
             realistic_ai_flight: !has("--classic-ai-flight"),
             realistic_terrain: !has("--classic-terrain"),
+            historical_rosters: has("--historical-rosters"),
             tacview: has("--tacview"),
             wingmen: get(&a, "--wingmen")
                 .and_then(|n| n.parse::<u8>().ok())

@@ -482,6 +482,14 @@ menu-air-defence = Противовъздушна отбрана
         Реалистично: радарно насочвани оръдия ZSU-23-4 (радарът им ви вижда като този на SAM) и зенитни батареи S-60 охраняват летищата и целите; групи с MANPADS в градовете стрелят със SA-14 по онова, което видят
         Летенето на малка височина над защитени места става опасно; бомбите и оръдията унищожават оръдията
 
+menu-unit-rosters = Unit rosters
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORICAL
+
 ## Главен екран
 
 menu-title = STEALTH MISSION 89

@@ -482,6 +482,14 @@ menu-air-defence = Luftabwehr
         Realistisch: radargelenkte ZSU-23-4 (ihr Radar sieht Sie wie das einer SAM) und S-60-Flakbatterien schützen Flugplätze und Ziele; MANPADS-Trupps in den Städten feuern SA-14 auf alles, was sie sehen
         Tiefflug über verteidigten Orten wird gefährlich; Bomben und Bordkanone zerstören die Geschütze
 
+menu-unit-rosters = Einheitenlisten
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORISCH
+
 ## Hauptbildschirm
 
 menu-title = STEALTH MISSION 89

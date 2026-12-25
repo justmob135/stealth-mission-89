@@ -482,6 +482,14 @@ menu-air-defence = Priešlėktuvinė gynyba
         Realistiška: radaru vedamos ZSU-23-4 patrankos (jų radaras jus mato kaip SAM radaras) ir S-60 zenitinės baterijos saugo aerodromus ir taikinius; MANPADS komandos miestuose šaudo SA-14 į tai, ką mato
         Skraidyti žemai virš ginamų vietų tampa pavojinga; bombos ir patrankos sunaikina šias patrankas
 
+menu-unit-rosters = Unit rosters
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORICAL
+
 ## Pagrindinis ekranas
 
 menu-title = STEALTH MISSION 89

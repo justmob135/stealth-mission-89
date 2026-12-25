@@ -482,6 +482,14 @@ menu-air-defence = Ilmatorjunta
         Realistinen: tutkaohjatut ZSU-23-4-tykit (niiden tutka näkee sinut kuten SAM:n) ja S-60-ilmatorjuntapatterit vartioivat lentokenttiä ja maaleja; kaupunkien MANPADS-ryhmät ampuvat SA-14-ohjuksia näkemäänsä
         Matala lento puolustettujen paikkojen yllä muuttuu vaaralliseksi; pommit ja tykit tuhoavat tykit
 
+menu-unit-rosters = Unit rosters
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORICAL
+
 ## Päänäyttö
 
 menu-title = STEALTH MISSION 89

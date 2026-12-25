@@ -482,6 +482,14 @@ menu-air-defence = Apărare antiaeriană
         Realist: tunuri ZSU-23-4 conduse prin radar (radarul lor vă vede ca pe cel al unui SAM) și baterii de artilerie antiaeriană S-60 păzesc aerodromurile și obiectivele; echipe MANPADS din orașe trag cu SA-14 în ce văd
         Zborul la joasă înălțime deasupra locurilor apărate devine periculos; bombele și tunul distrug piesele
 
+menu-unit-rosters = Unit rosters
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORICAL
+
 ## Ecranul principal
 
 menu-title = STEALTH MISSION 89

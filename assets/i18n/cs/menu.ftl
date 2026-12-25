@@ -482,6 +482,14 @@ menu-air-defence = Protivzdušná obrana
         Reálně: radarem naváděné kanóny ZSU-23-4 (jejich radar vás vidí jako radar SAM) a flakové baterie S-60 hlídají letiště a cíle; týmy MANPADS ve městech pálí střelami SA-14 na to, co vidí
         Let nízko nad hájenými místy se stává nebezpečným; bomby a kanóny je ničí
 
+menu-unit-rosters = Unit rosters
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORICAL
+
 ## Hlavní obrazovka
 
 menu-title = STEALTH MISSION 89

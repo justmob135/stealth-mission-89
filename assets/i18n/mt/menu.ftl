@@ -482,6 +482,14 @@ menu-air-defence = Difiża tal-ajru
         Realistika: kanuni ZSU-23-4 immexxija bir-radar (ir-radar tagħhom jarak bħal ta' SAM) u batteriji flak S-60 jgħassu l-ajrudromi u l-miri; timijiet MANPADS fil-bliet jisparaw SA-14s fuq dak li jaraw
         It-titjir baxx fuq postijiet difiżi jsir perikoluż; bombi u kanuni jeqirdu l-kanuni
 
+menu-unit-rosters = Unit rosters
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORICAL
+
 ## Skrin prinċipali
 
 menu-title = STEALTH MISSION 89

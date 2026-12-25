@@ -8,6 +8,7 @@ pub mod free_flight;
 mod generator;
 pub mod gunship;
 pub mod hills;
+pub mod historical;
 pub mod insertion;
 pub mod rng;
 pub mod roads;
@@ -250,6 +251,10 @@ pub struct MissionSettings {
     /// The player flies aircraft and stores of any era, not only the era's.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub any_aircraft: bool,
+    /// Historical unit rosters (`historical_rosters.ron`): SAM sites and the campaign's
+    /// aircraft of that theater and era. Off: the classic order of battle.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub historical_rosters: bool,
 }
 
 fn clear_sky() -> Option<Sky> {
@@ -280,6 +285,7 @@ impl Default for MissionSettings {
             length: Length::Medium,
             era: Era::Native,
             any_aircraft: false,
+            historical_rosters: false,
         }
     }
 }
@@ -312,6 +318,9 @@ pub struct GameData {
     pub theaters: Vec<TheaterData>,
     /// Briefing wording (`briefings.json`).
     pub briefings: text::BriefingTexts,
+    /// Historical unit rosters (`historical_rosters.ron`).
+    #[serde(skip, default)]
+    pub historical: historical::HistoricalRosters,
 }
 
 impl GameData {
@@ -341,11 +350,15 @@ impl GameData {
             serde_json::from_slice(&read("briefings.json".into())?).context("briefings.json")?;
         let mut theaters: Vec<TheaterData> = theaters;
         let eras = eras::read(&text("eras.ron")?, &tables, &theaters)?;
+        let natives: Vec<Era> = eras.iter().map(|(n, _)| *n).collect();
         for (th, (native, variants)) in theaters.iter_mut().zip(eras) {
             th.native_era = native;
             th.eras = variants;
         }
-        Ok(Self { tables, theaters, briefings })
+        let historical = historical::read(&text("historical_rosters.ron")?, &tables, &natives)?;
+        let data = Self { tables, theaters, briefings, historical };
+        historical::check(&data)?;
+        Ok(data)
     }
 
     /// Write `briefings.json` and `theaters/<id>.json` under `dir`.
@@ -591,8 +604,33 @@ pub fn generate_exact(data: &GameData, s: &MissionSettings, input: &GenInput) ->
     ensure!(s.opponents <= 3, "opponents {} out of range", s.opponents);
     let x = &data.tables;
     let th = &data.theaters[s.theater];
-    let variant = th.variant(s.era);
-    let steps = eras::capped_steps(x, s.era);
+    let period = s.era.in_theater(ALL_THEATERS[s.theater]);
+    let hist = s.historical_rosters.then(|| data.historical.get(s.theater, period)).flatten();
+    let mut hist_variant = None;
+    if let Some(h) = hist {
+        let mut v = if let Some(v) = th.variant(s.era) {
+            v.clone()
+        } else {
+            eras::EraVariant {
+                era: period,
+                date: th.date,
+                world: th.world.clone(),
+                patrol_fighter: th.patrol_fighter.clone(),
+                swap: Vec::new(),
+                roster: h.roster.clone(),
+            }
+        };
+        h.apply(&mut v.world, x);
+        v.patrol_fighter = h.patrol_fighter(v.patrol_fighter.as_deref(), x);
+        v.roster = h.roster.clone();
+        hist_variant = Some(v);
+    }
+    let variant = hist_variant.as_ref().or_else(|| th.variant(s.era));
+    let steps = match hist {
+        Some(h) => h.capped_steps(x, period),
+        None => eras::capped_steps(x, s.era),
+    };
+    let original = variant.map(|v| v.world.clone()).unwrap_or_else(|| th.world.clone());
     let lockheed = s.plane == Plane::Lockheed;
     let g = generator::Gen::new(
         x,
@@ -612,7 +650,7 @@ pub fn generate_exact(data: &GameData, s: &MissionSettings, input: &GenInput) ->
     .era(variant, &steps)
     .run();
     let mut g = g;
-    defences::apply(&mut g.world, s.air_defences, &steps, x, th.world_for(s.era), input.holdrand);
+    defences::apply(&mut g.world, s.air_defences, &steps, x, &original, input.holdrand);
     let mut avail = input.weapon_unavailable;
     avail[0] = lockheed as u8;
     avail[1] = lockheed as u8;
@@ -751,7 +789,11 @@ pub fn generate_exact(data: &GameData, s: &MissionSettings, input: &GenInput) ->
         escorts: 0,
         column: None,
         hunt: None,
-        roster: variant.map(|v| v.roster.clone()),
+        roster: if s.historical_rosters {
+            variant.map(|v| v.roster.clone())
+        } else {
+            th.variant(s.era).map(|v| v.roster.clone())
+        },
         custom: None,
     };
     if s.free_flight {

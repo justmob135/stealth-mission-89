@@ -1728,6 +1728,20 @@ pub(crate) fn realism_options(ui: &mut egui::Ui, settings: &mut SettingsMut) {
     {
         settings.set_changed();
     }
+    let s = settings.bypass_change_detection();
+    if facts(
+        two_way_switch(
+            ui,
+            t!("menu-unit-rosters"),
+            &mut s.historical_rosters,
+            (t!("classic"), t!("switch-historical")),
+        ),
+        t_lines!("menu-unit-rosters.facts"),
+    )
+    .changed()
+    {
+        settings.set_changed();
+    }
 }
 
 pub(crate) fn weather_options(
@@ -2113,7 +2127,13 @@ pub(crate) fn menu_ui(
         let pilot = state.career.as_deref().and_then(crate::career::Pilot::load);
         if let Some(p) = pilot {
             // Career: the tour's next sortie, on targets that still stand.
-            match crate::career::next_sortie(&data, &p, &state, settings.aircraft) {
+            match crate::career::next_sortie(
+                &data,
+                &p,
+                &state,
+                settings.aircraft,
+                settings.historical_rosters,
+            ) {
                 Some((seed, m)) => {
                     state.seed = seed;
                     state.kind = m.settings.kind;
@@ -2136,6 +2156,7 @@ pub(crate) fn menu_ui(
             mission_settings.moon = state.moon;
             mission_settings.era = state.era;
             mission_settings.any_aircraft = state.any_aircraft;
+            mission_settings.historical_rosters = settings.historical_rosters;
             mission_settings.wind = state.wind;
             mission_settings.length = state.length;
             if state.free_flight {
@@ -2202,6 +2223,7 @@ pub(crate) fn menu_ui(
         (state.air_defences, state.enemy_aircraft, state.sead, state.length),
     );
     let realistic_before = settings.aircraft.lockheed();
+    let historical_before = settings.historical_rosters;
     // One window at a time: the open dialog replaces the screen it was opened from.
     let dialogs = dialog.open
         || options.open
@@ -2561,6 +2583,8 @@ pub(crate) fn menu_ui(
     } else if realistic_before != settings.aircraft.lockheed() {
         // The F-117A and the Retro F-117: the same mission with or without the real one's
         // limits.
+        state.dirty = true;
+    } else if historical_before != settings.historical_rosters {
         state.dirty = true;
     }
     // A save loaded: its mission and choices, not a new mission from them.

@@ -482,6 +482,14 @@ menu-air-defence = 防空
         リアル：レーダー照準の ZSU-23-4（そのレーダーは SAM と同様にあなたを捉えます）と S-60 高射砲が飛行場と目標を守り、町の MANPADS チームは見えたものに SA-14 を撃ちます
         防御された場所の低空飛行は危険になります。爆弾と機関砲でこれらの砲を破壊できます
 
+menu-unit-rosters = Unit rosters
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORICAL
+
 ## Main screen
 
 menu-title = STEALTH MISSION 89

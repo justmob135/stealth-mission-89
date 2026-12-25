@@ -68,6 +68,9 @@ pub struct Prefs {
     pub realistic_guidance: bool,
     pub realistic_terrain: bool,
     pub realistic_ai_flight: bool,
+    /// Historical unit rosters (off: classic).
+    #[serde(default)]
+    pub historical_rosters: bool,
     pub tacview: bool,
     /// How many AI wingmen come along on single, career and campaign missions.
     pub wingmen: u8,
@@ -199,6 +202,7 @@ impl Default for Prefs {
             realistic_guidance: true,
             realistic_terrain: true,
             realistic_ai_flight: true,
+            historical_rosters: false,
             tacview: false,
             wingmen: 0,
             wingman: false,
@@ -352,6 +356,7 @@ impl Prefs {
             realistic_guidance: s.realistic_guidance,
             realistic_terrain: s.realistic_terrain,
             realistic_ai_flight: s.realistic_ai_flight,
+            historical_rosters: s.historical_rosters,
             tacview: s.tacview,
             wingmen: s.wingmen,
             wingman: false,
@@ -465,6 +470,7 @@ impl Prefs {
         s.realistic_guidance &= self.realistic_guidance;
         s.realistic_terrain &= self.realistic_terrain;
         s.realistic_ai_flight &= self.realistic_ai_flight;
+        s.historical_rosters |= self.historical_rosters;
         s.realistic_damage |= self.realistic_damage;
         s.tacview |= self.tacview;
         s.wingmen = s.wingmen.max(self.wingmen).max(self.wingman as u8);

@@ -482,6 +482,14 @@ menu-air-defence = Luftforsvar
         Realistisk: radarstyrede ZSU-23-4-kanoner (deres radar ser dig som en SAM's) og S-60-flakbatterier vogter flyvepladser og mål; MANPADS-hold i byerne affyrer SA-14 mod det, de ser
         Det bliver farligt at flyve lavt over forsvarede steder; bomber og kanon ødelægger kanonerne
 
+menu-unit-rosters = Unit rosters
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORICAL
+
 ## Hovedskærm
 
 menu-title = STEALTH MISSION 89

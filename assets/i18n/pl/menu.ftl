@@ -482,6 +482,14 @@ menu-air-defence = Obrona przeciwlotnicza
         Realizm: działka ZSU-23-4 naprowadzane radarem (ich radar widzi samolot jak radar SAM) i baterie artylerii S-60 strzegą lotnisk i celów; zespoły MANPADS w miastach strzelają pociskami SA-14 do tego, co widzą
         Niski lot nad bronionymi miejscami staje się niebezpieczny; bomby i działko niszczą stanowiska artylerii
 
+menu-unit-rosters = Wykazy jednostek
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORYCZNE
+
 ## Ekran główny
 
 menu-title = STEALTH MISSION 89

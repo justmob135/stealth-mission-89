@@ -120,6 +120,7 @@ impl Config {
                 classic_ai_flight: has("--classic-ai-flight"),
                 airframe_losses: has("--airframe-losses"),
                 no_ai_missions: has("--no-ai-missions"),
+                historical_rosters: has("--historical-rosters"),
             },
             pilots: get("--pilots").map_or_else(|| roster::path_beside(&save), PathBuf::from),
             save,

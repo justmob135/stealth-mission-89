@@ -482,6 +482,14 @@ menu-air-defence = Αεράμυνα
         Ρεαλιστική: πυροβόλα ZSU-23-4 με καθοδήγηση radar (το radar τους σας βλέπει όπως των SAM) και πυροβολαρχίες S-60 φυλάνε τα αεροδρόμια και τους στόχους· ομάδες MANPADS στις πόλεις εκτοξεύουν SA-14 σε ό,τι βλέπουν
         Η πτήση χαμηλά πάνω από φυλασσόμενες περιοχές γίνεται επικίνδυνη· οι βόμβες και το πυροβόλο καταστρέφουν τα πυροβόλα
 
+menu-unit-rosters = Unit rosters
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORICAL
+
 ## Κύρια οθόνη
 
 menu-title = STEALTH MISSION 89

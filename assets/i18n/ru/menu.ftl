@@ -482,6 +482,14 @@ menu-air-defence = ПВО
         Реализм: ЗСУ-23-4 с радарным наведением (их радар видит вас как радар SAM) и зенитные батареи С-60 прикрывают аэродромы и цели; расчёты MANPADS в городах стреляют SA-14 по всему, что видят
         Полёт на малой высоте над прикрытыми местами становится опасным; бомбы и пушка уничтожают зенитки
 
+menu-unit-rosters = Списки частей
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = ИСТОРИЧЕСКИЕ
+
 ## Главный экран
 
 menu-title = STEALTH MISSION 89

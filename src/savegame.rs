@@ -112,6 +112,9 @@ pub struct Realism {
     pub realistic_terrain: bool,
     #[serde(default = "yes")]
     pub realistic_ai_flight: bool,
+    /// Historical unit rosters (off: classic). Older saves stay classic.
+    #[serde(default)]
+    pub historical_rosters: bool,
 }
 
 fn yes() -> bool {
@@ -301,6 +304,7 @@ fn save(
             air_defence: settings.air_defence,
             realistic_terrain: settings.realistic_terrain,
             realistic_ai_flight: settings.realistic_ai_flight,
+            historical_rosters: settings.historical_rosters,
         },
         route: route.filter(|r| r.fits(m)).map_or_else(|| PlannedRoute::of(m), |r| r.clone()),
         loadout: loadout
@@ -398,6 +402,7 @@ pub fn fly(
     settings.air_defence = r.air_defence;
     settings.realistic_terrain = r.realistic_terrain;
     settings.realistic_ai_flight = r.realistic_ai_flight;
+    settings.historical_rosters = r.historical_rosters;
     *setup = crate::mission::setup_from_mission(m, start_dir);
     commands.insert_resource(ActiveMission(m.clone()));
     commands.insert_resource(save.route.clone());
@@ -774,6 +779,7 @@ mod tests {
                 air_defence: true,
                 realistic_terrain: true,
                 realistic_ai_flight: true,
+                historical_rosters: false,
             },
             passed_waypoints: vec![false; route.points.len()],
             waypoint_positions: Vec::new(),

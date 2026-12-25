@@ -482,6 +482,14 @@ menu-air-defence = Õhutõrje
         Realistlik: radariga juhitud ZSU-23-4 kahurid (nende radar näeb sind nagu SAM-i oma) ja S-60 õhutõrjepatareid valvavad lennuvälju ja sihtmärke; linnades MANPADS-meeskonnad tulistavad SA-14-sid sihtmärkide pihta, mida nad näevad
         Madal lend kaitstud kohtade kohal muutub ohtlikuks; pommid ja kahurid hävitavad kahureid
 
+menu-unit-rosters = Unit rosters
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORICAL
+
 ## Peaekraan
 
 menu-title = STEALTH MISSION 89

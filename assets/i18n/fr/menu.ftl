@@ -482,6 +482,14 @@ menu-air-defence = Défense aérienne
         Réaliste : des canons ZSU-23-4 guidés par radar (leur radar vous voit comme celui d'un SAM) et des batteries de flak S-60 gardent les aérodromes et les objectifs ; des équipes MANPADS dans les villes tirent des SA-14 sur ce qu'elles voient
         Voler bas au-dessus des lieux défendus devient dangereux ; bombes et canon détruisent les pièces
 
+menu-unit-rosters = Listes d'unités
+    .facts =
+        Enemy SAM sites, ships and aircraft
+        Classic: the theater and era as built, including later upgrades of the SAM ladder
+        Historical: only the SAM systems and aircraft that side operated in that theater and era
+        Ground guns, garrisons and the Mi-24 stay as they are
+switch-historical = HISTORIQUE
+
 ## Écran principal
 
 menu-title = STEALTH MISSION 89
