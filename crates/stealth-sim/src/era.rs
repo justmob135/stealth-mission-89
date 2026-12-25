@@ -290,6 +290,20 @@ mod tests {
     }
 
     #[test]
+    fn an_era_with_one_infrared_vehicle_fields_it_for_both() {
+        assert_eq!(native(Era::ColdWar).kind(K::Sa9), Some(K::Sa9));
+        assert_eq!(native(Era::ColdWar).kind(K::Sa13), Some(K::Sa13));
+        assert_eq!(native(Era::Modern).kind(K::Sa9), Some(K::Sa9));
+        assert_eq!(native(Era::Modern).kind(K::Sa13), Some(K::Sa13));
+        // The Vietnam era has the SA-9, not yet the SA-13.
+        assert_eq!(native(Era::Vietnam).kind(K::Sa9), Some(K::Sa9));
+        assert_eq!(native(Era::Vietnam).kind(K::Sa13), Some(K::Sa9));
+        // A roster that names neither has nothing like them.
+        assert_eq!(vietnam(false).kind(K::Sa9), None);
+        assert_eq!(vietnam(false).kind(K::Sa13), None);
+    }
+
+    #[test]
     fn about_half_the_vietnam_flak_batteries_are_ks19s() {
         let red = vietnam(false);
         let spots = || (0..60).flat_map(|x| (0..60).map(move |y| (x * 97 + 40, y * 131 + 40)));

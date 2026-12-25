@@ -1079,6 +1079,11 @@ impl Sim {
                     }
                 }
                 put(GroundKind::Manpads, spot(&mut rng, x, y, 15, 80));
+                // An SA-9 or SA-13 beside them in the years one served (no spot drawn
+                // otherwise: the other eras' placements stay as they were).
+                if fielder.kind(crate::aaa::ir_sam_vehicle(x, y)).is_some() {
+                    put(crate::aaa::ir_sam_vehicle(x, y), spot(&mut rng, x, y, 26, 90));
+                }
             }
             (false, false) => {
                 let (tx, ty, lo, hi) = around(15, 80);

@@ -257,7 +257,7 @@ pub enum GroundKind {
     /// (`campaign_sam_vehicles`).
     Chaparral,
     /// SA-9 Gaskin (9P31): four Strela-1 infrared missiles on a BRDM-2 scout car, the red
-    /// side's short range missile vehicle by the towns from 1968.
+    /// side's short range missile vehicle by the towns and at the airfields from 1968.
     Sa9,
     /// SA-13 Gopher (9A35): four Strela-10 infrared missiles and a range finder on an MT-LB, the
     /// SA-9's successor from 1976.

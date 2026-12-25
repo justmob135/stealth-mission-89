@@ -790,6 +790,65 @@ fn the_chaparral_serves_only_in_its_years() {
     }
 }
 
+/// Red airfields get one SA-9 or SA-13 beside their guns in the years one served, as Blue
+/// airfields get a Chaparral: the Cold War and today have both (picked by the airfield),
+/// 1968 has the SA-9 only, and 1962 has neither. Blue airfields keep their Chaparral and
+/// field no infrared missile vehicle.
+#[test]
+fn red_airfields_field_infrared_missile_vehicles() {
+    use stealth_mission::Era;
+    use stealth_sim::aaa::ir_sam_vehicle;
+    let vehicles = |sim: &Sim| {
+        sim.units()
+            .iter()
+            .copied()
+            .filter(|u| u.kind.ir_vehicle() && !u.destroyed)
+            .collect::<Vec<_>>()
+    };
+    // Central Europe, its own Cold War: one vehicle, the one the airfield's spot picks, on
+    // the same ring as the Shilkas.
+    let mut sim = campaign_in(3, Era::Native);
+    quiet(&mut sim);
+    let red = sim.objects()[find(&sim, 0x001, None)];
+    sim.place_defences(red.x, red.y, true, false);
+    let got = vehicles(&sim);
+    assert_eq!(got.len(), 1, "{:?}", sim.units());
+    let want = sim.fielder(false).kind(ir_sam_vehicle(red.x, red.y));
+    assert_eq!(Some(got[0].kind), want);
+    let d = ((got[0].x - red.x) as f64).hypot((got[0].y - red.y) as f64);
+    assert!((20.0..100.0).contains(&d), "{got:?} at {},{} ({d})", red.x, red.y);
+    assert!(sim.units().iter().any(|u| u.kind == GroundKind::Zsu));
+    assert!(sim.units().iter().any(|u| u.kind == GroundKind::Manpads));
+    // A friendly airfield still has its Chaparral, and no SA-9 or SA-13.
+    let blue = sim.objects()[find(&sim, 0x401, None)];
+    sim.place_defences(blue.x, blue.y, true, true);
+    assert_eq!(vehicles(&sim), got);
+    assert!(sim.units().iter().any(|u| u.kind == GroundKind::Chaparral && !u.destroyed));
+    // Today still fields both.
+    let mut sim = campaign_in(3, Era::Modern);
+    quiet(&mut sim);
+    let red = sim.objects()[find(&sim, 0x001, None)];
+    sim.place_defences(red.x, red.y, true, false);
+    let got = vehicles(&sim);
+    assert_eq!(got.len(), 1, "{:?}", sim.units());
+    assert_eq!(Some(got[0].kind), sim.fielder(false).kind(ir_sam_vehicle(red.x, red.y)));
+    // 1968: the SA-9 only, the SA-13 standing in as one.
+    let mut sim = campaign_in(3, Era::Vietnam);
+    quiet(&mut sim);
+    let red = sim.objects()[find(&sim, 0x001, None)];
+    sim.place_defences(red.x, red.y, true, false);
+    let got = vehicles(&sim);
+    assert_eq!(got.len(), 1, "{:?}", sim.units());
+    assert_eq!(got[0].kind, GroundKind::Sa9);
+    assert!(!sim.units().iter().any(|u| u.kind == GroundKind::Sa13));
+    // 1962: neither vehicle is in service.
+    let mut sim = campaign_in(7, Era::Vietnam);
+    quiet(&mut sim);
+    let red = sim.objects()[find(&sim, 0x001, None)];
+    sim.place_defences(red.x, red.y, true, false);
+    assert!(vehicles(&sim).is_empty(), "{:?}", sim.units());
+}
+
 #[test]
 fn a_cap_defends_its_airfield_with_missiles() {
     let (_, mut sim) = campaign();
